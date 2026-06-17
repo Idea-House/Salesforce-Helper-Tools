@@ -1,4 +1,4 @@
-# Privacy Policy Draft
+# Privacy Policy
 
 Effective date: June 17, 2026
 

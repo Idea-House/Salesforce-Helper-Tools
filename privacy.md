@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: June 17, 2026
+Effective date: October 14, 2026
 
 Salesforce Helper Tools is designed to help Salesforce administrators and developers inspect Salesforce metadata, run SOQL queries, copy/export results, and streamline change set workflows from the browser.
 
@@ -13,6 +13,8 @@ The extension works only on Salesforce domains declared in the extension manifes
 - Salesforce object, field, record, metadata, and change set data returned by Salesforce REST, Tooling, and Metadata APIs.
 - SOQL text entered by the user and query results returned by Salesforce.
 - Quick links and UI preferences saved by the user.
+- Salesforce page URLs and titles and interactions with the supported login and change set pages, used only to provide the selected features. The extension does not build a general browsing-history log.
+- Salesforce usernames, passwords, and login destinations, captured only after the user accepts the save confirmation or edits a saved account.
 
 ## How Data Is Used
 
@@ -30,7 +32,15 @@ The extension uses Chrome local storage for:
 
 - Quick links saved by the user.
 - Popup tab order and UI preferences.
+- English/Japanese language preference, login account groups, group ordering, and collapsed-group preferences.
 - SOQL history and metadata cache scoped to Salesforce org host names.
+- A local login vault, reversibly obfuscated with a key derived from the public extension ID. No master password is required for normal use. This is obfuscation, not protection with a secret key.
+- A password-free account index for detecting accounts that are already saved.
+
+
+Legacy migration keys and consented pending login information are held only in Chrome session storage restricted to trusted extension contexts. Legacy keys are removed when migration completes. Pending information expires after five minutes or when its source tab navigates or closes. Usernames and passwords are not included in exports, logs, URLs, or Chrome sync. Saved credentials are supplied only to the selected Salesforce login destination when the user starts a login. Salesforce may require the user to complete MFA.
+
+The Login tab supports editing and deleting individual accounts and deleting the entire vault. Deleting the vault permanently removes its saved accounts.
 
 This data remains in the user's browser storage unless the user clears it, removes the extension, or uses a feature that clears related history.
 
